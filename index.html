@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 2 Pains - Panel Entreprise</title>
+    <link rel="icon" type="image/png" href="les2pains_logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="les2pains_logo.png" alt="Les 2 Pains Logo">
+                <h1>Les 2 Pains</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li class="nav-item active" data-target="dashboard-section"><a href="#"><i class="fas fa-chart-line"></i> <span>Tableau de bord</span></a></li>
+                    <li class="nav-item" data-target="database-section"><a href="#"><i class="fas fa-database"></i> <span>Base de données</span></a></li>
+                    <li class="nav-item" data-target="sales-section"><a href="#"><i class="fas fa-cash-register"></i> <span>Nouvelle Vente</span></a></li>
+                    <li class="nav-item" data-target="history-section"><a href="#"><i class="fas fa-history"></i> <span>Historique des Ventes</span></a></li>
+                    <li class="nav-item" data-target="settings-section"><a href="#"><i class="fas fa-cogs"></i> <span>Paramètres</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="toggle-fullscreen-btn" class="sidebar-btn"><i class="fas fa-expand"></i> Plein Écran</button>
+            </div>
+        </aside>
+
+        <main class="main-content-area">
+            <section id="dashboard-section" class="main-content">
+                <h1>Tableau de bord</h1>
+                <div class="stats-grid">
+                    <div class="card total-spent">
+                        <i class="fas fa-dollar-sign icon"></i>
+                        <h3>Revenu Total</h3>
+                        <h2>$0.00</h2>
+                        <p class="change"><i class="fas fa-minus"></i> N/A</p>
+                        <p class="last-activity"><i class="fas fa-calendar-alt"></i> Dernière activité: N/A</p>
+                    </div>
+                    <div class="card num-purchases">
+                        <i class="fas fa-shopping-cart icon"></i>
+                        <h3>Achats Effectués</h3>
+                        <h2>0</h2>
+                        <p class="change"><i class="fas fa-minus"></i> N/A</p>
+                        <p class="description">Nombre total de produits vendus.</p>
+                    </div>
+                    <div class="card avg-purchase">
+                        <i class="fas fa-receipt icon"></i>
+                        <h3>Achat Moyen</h3>
+                        <h2>$0.00</h2>
+                        <p class="change"><i class="fas fa-minus"></i> N/A</p>
+                        <p class="last-activity"><i class="fas fa-calendar-alt"></i> Dernière activité: N/A</p>
+                    </div>
+                </div>
+
+                <div class="chart-container card">
+                    <h2>Évolution du Chiffre d'Affaires (12 derniers mois)</h2>
+                    <canvas id="purchaseEvolutionChart"></canvas>
+                </div>
+            </section>
+
+            <section id="database-section" class="main-content" style="display: none;">
+                <h1>Base de données clients</h1>
+                <div class="card fidelity-form-card">
+                    <h2>Ajouter un nouveau client</h2>
+                    <form id="add-client-form" class="client-form">
+                        <div class="form-group">
+                            <label for="client-lastname">Nom :</label>
+                            <input type="text" id="client-lastname" autocomplete="off" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-firstname">Prénom :</label>
+                            <input type="text" id="client-firstname" autocomplete="off" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-dob">Date de naissance :</label>
+                            <input type="date" id="client-dob" autocomplete="off" required>
+                        </div>
+                        <button type="submit" id="add-client-btn" class="btn-primary"><i class="fas fa-user-plus"></i> Ajouter Client</button>
+                    </form>
+                </div>
+
+                <div class="card client-list-card" style="margin-top: 20px;">
+                    <h2>Liste des clients</h2>
+                    <table class="clients-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Date de naissance</th>
+                                <th>Carte Fidélité ID</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="sales-section" class="main-content" style="display: none;">
+                <h1>Nouvelle Vente</h1>
+                <div class="client-selection-card card">
+                    <h2>Client</h2>
+                    <div class="form-group client-autocomplete-container">
+                        <label for="client-search-input">Rechercher un client :</label>
+                        <input type="text" id="client-search-input" placeholder="Nom ou prénom du client" autocomplete="off">
+                        <div id="client-search-results" class="autocomplete-results">
+                            </div>
+                    </div>
+                    <button id="no-loyalty-client-btn" class="btn-secondary" style="margin-top: 10px;">Client sans compte de fidélité</button>
+                    <p id="selected-client-display" style="margin-top: 10px; font-weight: bold;">Client sélectionné: Aucun</p>
+                </div>
+
+                <div class="product-grid">
+    <div class="product-item" data-product-id="hamb-simple" data-price="33.00">
+        <img src="burger-simple.jpg" alt="Hamburger simple">
+        <h3>Hamburger simple <span class="product-price-display">(33.00$)</span></h3>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+    
+    <div class="product-item" data-product-id="cheeseburger" data-price="35.00">
+        <img src="cheeseburger.jpg" alt="Cheeseburger">
+        <h3>Cheeseburger <span class="product-price-display">(35.00$)</span></h3>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+
+    <div class="product-item" data-product-id="double-cheeseburger" data-price="39.00">
+        <img src="double-cheeseburger.jpg" alt="Double Cheeseburger">
+        <h3>Double Cheeseburger <span class="product-price-display">(39.00$)</span></h3>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+
+    <div class="product-item" data-product-id="hamb-salade-tomate-oignon" data-price="36.00">
+        <img src="hamburger-salade-tomate-oignon.jpg" alt="Hamburger Salade tomate oignon">
+        <h3>Hamburger Salade tomate oignon <span class="product-price-display">(36.00$)</span></h3>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+
+    <div class="product-item" data-product-id="menu-hamb-simple" data-price="38.00" data-menu-type="Hamburger Simple">
+        <img src="menu_burgersimple.jpg" alt="Menu Hamburger Simple">
+        <h3>Menu Hamburger Simple <span class="product-price-display">(38.00$)</span></h3>
+        <p class="menu-details">Burger + Frites + Jus</p>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+
+    <div class="product-item" data-product-id="menu-cheeseburger" data-price="40.00" data-menu-type="Cheeseburger">
+        <img src="menu_cheeseburger.jpg" alt="Menu Cheeseburger">
+        <h3>Menu Cheeseburger <span class="product-price-display">(40.00$)</span></h3>
+        <p class="menu-details">Burger + Frites + Jus</p>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+
+    <div class="product-item" data-product-id="menu-double-cheeseburger" data-price="44.00" data-menu-type="Double Cheeseburger">
+        <img src="menu_dbcheeseburger.jpg" alt="Menu Double Cheeseburger">
+        <h3>Menu Double Cheeseburger <span class="product-price-display">(44.00$)</span></h3>
+        <p class="menu-details">Burger + Frites + Jus</p>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+
+    <div class="product-item" data-product-id="menu-hamb-salade-tomate-oignon" data-price="41.00" data-menu-type="Hamburger Salade Tomate Oignon">
+        <img src="menu_sto.jpg" alt="Menu Hamburger Salade Tomate Oignon">
+        <h3>Menu Hamburger Salade tomate oignon <span class="product-price-display">(41.00$)</span></h3>
+        <p class="menu-details">Burger + Frites + Jus</p>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+
+    <div class="product-item" data-product-id="frites" data-price="7.00" data-menu-type="Frites">
+        <img src="frites.jpg" alt="Frites">
+        <h3>Frites <span class="product-price-display">(7.00$)</span></h3>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+
+    <div class="product-item" data-product-id="jus" data-price="6.00" data-menu-type="Hamburger Salade Tomate Oignon">
+        <img src="jus.jpg" alt="Jus">
+        <h3>Jus <span class="product-price-display">(6.00$)</span></h3>
+        <div class="quantity-controls">
+            <button class="minus">-</button>
+            <span class="quantity-display">0</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+</div>
+                <div class="current-sale-summary card">
+                    <h2>Total Vente Actuelle: <span id="current-sale-total">0.00$</span></h2>
+                    <div class="payment-methods">
+                        <button id="payment-cash-btn" class="btn-secondary"><i class="fas fa-money-bill-wave"></i> Espèces</button>
+                        <button id="payment-card-btn" class="btn-secondary"><i class="fas fa-credit-card"></i> Carte Bancaire</button>
+                    </div>
+                    <div class="sale-actions">
+                        <button id="reset-sale-btn" class="btn-secondary"><i class="fas fa-undo"></i> Réinitialiser</button>
+                        <button id="record-sale-btn" class="btn-primary"><i class="fas fa-check-circle"></i> Enregistrer Vente</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="history-section" class="main-content" style="display: none;">
+                <h1>Historique des Ventes</h1>
+                <div class="card sales-history-card">
+                    <h2>Toutes les Ventes</h2>
+                    <table class="sales-history-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Heure</th>
+                                <th>Client</th>
+                                <th>Articles</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sales-history-body">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="settings-section" class="main-content" style="display: none;">
+                <h1>Paramètres</h1>
+                <div class="card">
+                    <h2>Gestion des Données</h2>
+                    <button id="reset-data-btn" class="btn-danger"><i class="fas fa-exclamation-triangle"></i> Réinitialiser toutes les données</button>
+                    <p class="warning-text"><i class="fas fa-info-circle"></i> Cette action effacera toutes les ventes et les données clients de l'application.</p>
+                </div>
+                <div class="card" style="margin-top: 20px;">
+                    <h2>À Propos</h2>
+                    <p><strong>Application:</strong> Les 2 Pains - Panel Entreprise</p>
+                    <p><strong>Version:</strong> 1.0.0</p>
+                    <p><strong>Développé par:</strong> Maxime</p>
+                    <p style="margin-top: 15px; font-size: 0.85em; color: var(--text-darker);">
+                        Cette application est destinée à du Rôleplay sur Garry's Mod (DarkRP).
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="reset-confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="modal-title">Confirmer la réinitialisation</h3>
+            <p class="modal-message">Êtes-vous sûr de vouloir réinitialiser toutes les données ?</p>
+            <p class="modal-warning"><i class="fas fa-exclamation-circle"></i> Cette action est irréversible et supprimera toutes les ventes et clients.</p>
+            <div class="modal-actions">
+                <button id="cancel-reset-btn" class="modal-btn cancel">Annuler</button>
+                <button id="confirm-reset-btn" class="modal-btn confirm">Réinitialiser</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="modal-title">Confirmer la suppression</h3>
+            <p class="modal-message">Êtes-vous sûr de vouloir supprimer cette vente ?</p>
+            <p class="modal-warning"><i class="fas fa-exclamation-circle"></i> Cette action est irréversible.</p>
+            <div class="modal-actions">
+                <button id="cancel-delete-btn" class="modal-btn cancel">Annuler</button>
+                <button id="confirm-delete-btn" class="modal-btn confirm">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-client-confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="modal-title">Confirmer la suppression du client</h3>
+            <p class="modal-message">Êtes-vous sûr de vouloir supprimer ce client ?</p>
+            <p class="modal-warning"><i class="fas fa-exclamation-circle"></i> Cette action est irréversible et supprime le client définitivement.</p>
+            <div class="modal-actions">
+                <button id="cancel-delete-client-btn" class="modal-btn cancel">Annuler</button>
+                <button id="confirm-delete-client-btn" class="modal-btn confirm">Supprimer le client</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sale-notification" class="sale-notification">
+        <span class="notification-icon"><i class="fas fa-check-circle"></i></span>
+        <span class="notification-message">Vente enregistrée avec succès !</span>
+        <button class="close-notification">&times;</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
